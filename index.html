@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chedly Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: single narrow column, sticky top nav, quiet sections divided by space, one brown accent on white. */
+:root {
+  --bg: #ffffff;
+  --surface: #fbf7f4;
+  --fg: #2b1a12;
+  --muted: #6b5548;
+  --line: #e9ddd4;
+  --accent: #7b3f1d;
+  --accent-ink: #ffffff;
+  --accent-soft: #f4e9e1;
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1c110b; --surface: #2a1b13; --fg: #f8f0ea; --muted: #c4a999;
+    --line: #43301f; --accent: #d9a37c; --accent-ink: #1c110b; --accent-soft: #3a261a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1c110b; --surface: #2a1b13; --fg: #f8f0ea; --muted: #c4a999;
+  --line: #43301f; --accent: #d9a37c; --accent-ink: #1c110b; --accent-soft: #3a261a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); background: var(--bg); z-index: 10; }
+.wrap { max-width: 760px; margin: 0 auto; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 12px; flex-wrap: wrap; }
+nav .brand { font-family: var(--font-display); font-weight: 700; color: var(--fg); text-decoration: none; }
+nav ul { display: flex; gap: 18px; list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+nav ul a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; }
+nav ul a:hover { color: var(--accent); }
+
+header.hero { padding-block: 64px 40px; }
+.eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 12px; }
+h1 { font-family: var(--font-display); font-size: clamp(2.2rem, 7vw, 3.4rem); line-height: 1.08; margin: 0 0 16px; letter-spacing: -.02em; text-wrap: balance; }
+.lead { color: var(--muted); font-size: 1.1rem; max-width: 60ch; margin: 0 0 28px; }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-block; padding: 11px 20px; border-radius: 8px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+
+section { padding-block: 40px; border-top: 1px solid var(--line); scroll-margin-top: 64px; }
+h2 { font-family: var(--font-display); font-size: 1.5rem; margin: 0 0 20px; letter-spacing: -.01em; }
+h3 { font-family: var(--font-display); font-size: 1.1rem; margin: 0 0 6px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 24px; }
+.fact { min-width: 0; }
+.fact dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 2px; }
+.fact dd { margin: 0; font-weight: 500; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+.chips li { background: var(--accent-soft); color: var(--accent); padding: 5px 13px; border-radius: 999px; font-size: 14px; font-weight: 500; }
+.skill-group { margin-bottom: 8px; }
+.skill-group h3 { font-size: .95rem; color: var(--muted); font-family: var(--font-body); font-weight: 600; margin-bottom: 10px; }
+
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 22px; min-width: 0; }
+.card ul { margin: 10px 0 14px; padding-left: 18px; color: var(--muted); }
+.card .stack { font-size: 13px; color: var(--accent); font-weight: 600; margin: 0; }
+
+
+.interest { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+.interest div { min-width: 0; }
+.interest p { color: var(--muted); font-size: 15px; margin: 0; }
+
+.contact-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.contact-row span { font-weight: 500; overflow-wrap: anywhere; user-select: all; }
+.copy { background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+.copy:hover { border-color: var(--accent); }
+
+footer { border-top: 1px solid var(--line); padding-block: 28px 48px; color: var(--muted); font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body{margin:0}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">M. C. Khriji</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <header class="hero">
+    <p class="eyebrow">Business Computing &middot; E-Business</p>
+    <h1>Mohamed Chedly Khriji</h1>
+    <p class="lead">Second-year Business Computing student in Tunis. I connect business needs with IT solutions, and I am looking for hands-on experience in business analysis, data analysis and UX research.</p>
+    <div class="actions">
+      <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">View my CV (PDF)</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </header>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I am an analytical, people-oriented student who learns quickly. I enjoy understanding a problem first, then finding a practical way to solve it. My studies cover programming and information systems, and I build small web projects to practice.</p>
+    <p>I want to grow into a technology professional on projects that mix business understanding, analytical thinking and digital solutions.</p>
+    <dl class="facts">
+      <div class="fact"><dt>Studying</dt><dd>Bachelor's in Business Computing, 2nd year</dd></div>
+      <div class="fact"><dt>Specialization</dt><dd>E-Business</dd></div>
+      <div class="fact"><dt>Based in</dt><dd>Tunis, Tunisia</dd></div>
+      <div class="fact"><dt>Languages</dt><dd>Arabic, French, English</dd></div>
+    </dl>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Technical</h3>
+      <ul class="chips">
+        <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Programming fundamentals</li><li>Information systems</li><li>IT and business solutions</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Personal strengths</h3>
+      <ul class="chips">
+        <li>Analytical thinking</li><li>Curiosity</li><li>Initiative</li><li>Teamwork</li><li>Fast learning</li><li>Adaptability</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h3>Career interests</h3>
+      <div class="interest">
+        <div><h3 style="font-family:var(--font-display);color:var(--fg);font-size:1.05rem">Business Analyst</h3><p>Connects business needs with IT solutions.</p></div>
+        <div><h3 style="font-family:var(--font-display);color:var(--fg);font-size:1.05rem">Data Analyst</h3><p>Analyzes information and presents useful insights.</p></div>
+        <div><h3 style="font-family:var(--font-display);color:var(--fg);font-size:1.05rem">UX Researcher</h3><p>Studies users' needs and behavior to improve digital experiences.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Academic projects</h2>
+    <div class="projects">
+      <article class="card">
+        <h3>Web Development Project</h3>
+        <ul>
+          <li>Built web pages with HTML and CSS</li>
+          <li>Added interactive features with JavaScript</li>
+          <li>Improved the site's user experience and functionality</li>
+        </ul>
+        <p class="stack">HTML &middot; CSS &middot; JavaScript</p>
+      </article>
+      <article class="card">
+        <h3>Interactive Chatbot</h3>
+        <ul>
+          <li>Built a basic chatbot in the browser</li>
+          <li>Wrote conditional responses so it reacts to what users type</li>
+        </ul>
+        <p class="stack">HTML &middot; CSS &middot; JavaScript</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>The best way to reach me is by email.</p>
+    <div class="contact-row">
+      <span id="email">khrijichedly@gmail.com</span>
+      <button class="copy" type="button" data-copy="email">Copy</button>
+    </div>
+    <div class="contact-row">
+      <span id="phone">+216 20 803 682</span>
+      <button class="copy" type="button" data-copy="phone">Copy</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Mohamed Chedly Khriji &middot; Tunis, Tunisia</div>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.copy);
+    var text = el.textContent.trim();
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy'; }, 1500); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected';
+      setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+    }
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+</body>
+</html>
